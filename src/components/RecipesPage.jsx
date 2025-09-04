@@ -13,7 +13,7 @@ import {
 } from "@mui/material";
 import EditIcon from "@mui/icons-material/Edit";
 import MenuBookIcon from "@mui/icons-material/MenuBook";
-import { style } from "./RecipesPage.style";
+import { style } from "/styles/RecipesPage.style";
 
 const RecipesPage = () => {
   const { getRecipes, recipes } = useRecipes();
