@@ -6,6 +6,7 @@ import { ROUTES } from "../utilities/constants";
 import { Button, Typography } from "@mui/material";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import DeleteIcon from "@mui/icons-material/Delete";
+import { style } from "/styles/RecipeEditorPage.style";
 
 // TODO: RENAME TO RecipeEditorPage
 const RecipeEditorPage = () => {
@@ -42,15 +43,7 @@ const RecipeEditorPage = () => {
         color="error"
         variant="contained"
         type="button"
-        sx={{
-          //animation
-          transition: "all 0.3s ease-in-out",
-          "&:hover": {
-            borderColor: "primary.main",
-            boxShadow: 5,
-            transform: "scale(1.02)",
-          },
-        }}
+        sx={style.deleteButton}
         startIcon={<DeleteIcon />}
         onClick={handleDeleteRecipe}
       >

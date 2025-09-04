@@ -7,6 +7,7 @@ import { Chip, TextareaAutosize, TextField, Box, Grid } from "@mui/material";
 import SaveIcon from "@mui/icons-material/Save";
 import RestaurantIcon from "@mui/icons-material/Restaurant";
 import { useNavigate } from "react-router-dom";
+import { style } from "/styles/RecipeForm.style";
 
 const RecipeForm = ({ selectedRecipe, onChange }) => {
   // TODO: Improvement: replace ingredients, setIngredients with updatedRecipe.ingredients
@@ -59,15 +60,7 @@ const RecipeForm = ({ selectedRecipe, onChange }) => {
 
   return (
     <form onSubmit={handleSubmit}>
-      <Box
-        sx={{
-          display: "flex",
-          flexDirection: "column",
-          width: "50vw",
-          marginLeft: "auto",
-          marginRight: "auto",
-        }}
-      >
+      <Box sx={style.container}>
         <Button type="button" onClick={() => navigate("/")}>
           Back
         </Button>
@@ -85,7 +78,7 @@ const RecipeForm = ({ selectedRecipe, onChange }) => {
         <TextField
           multiline
           placeholder="This box is for instruction"
-          sx={{ mb: 2, mt: 1 }}
+          sx={style.instructionBox}
           // style={{ width: 200 }}
           value={updatedRecipe?.instruction}
           onChange={(e) =>
@@ -95,14 +88,7 @@ const RecipeForm = ({ selectedRecipe, onChange }) => {
             })
           }
         />
-        <Box
-          sx={{
-            display: "flex",
-            gap: "0.2em",
-            flexWrap: "wrap",
-            mb: 2,
-          }}
-        >
+        <Box sx={style.ingredientBox}>
           {updatedRecipe?.ingredients?.map((ing) => (
             <Chip
               //add avatar
@@ -131,15 +117,7 @@ const RecipeForm = ({ selectedRecipe, onChange }) => {
               variant="contained"
               color="success"
               type="button"
-              sx={{
-                //animation
-                transition: "all 0.3s ease-in-out",
-                "&:hover": {
-                  borderColor: "primary.main",
-                  boxShadow: 5,
-                  transform: "scale(1.02)",
-                },
-              }}
+              sx={style.addIngredientButton}
               startIcon={<RestaurantIcon />}
               onClick={handleAddIngredient}
             >
@@ -149,15 +127,7 @@ const RecipeForm = ({ selectedRecipe, onChange }) => {
             <Button
               type="submit"
               variant="contained"
-              sx={{
-                //animation
-                transition: "all 0.3s ease-in-out",
-                "&:hover": {
-                  borderColor: "primary.main",
-                  boxShadow: 5,
-                  transform: "scale(1.02)",
-                },
-              }}
+              sx={style.saveButton}
               startIcon={<SaveIcon />}
             >
               Save
