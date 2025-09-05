@@ -6,5 +6,8 @@ export const style = {
     p: "1em",
     gap: "0.5em",
     alignItems: "center",
+    "&:hover": {
+      cursor: "pointer",
+    },
   },
 };

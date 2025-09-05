@@ -3,9 +3,9 @@ import RecipeForm from "./RecipeForm";
 import { useNavigate, useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { ROUTES } from "../utilities/constants";
-import { Button, Typography } from "@mui/material";
+import { Button, Typography, Box } from "@mui/material";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
-import DeleteIcon from "@mui/icons-material/Delete";
+
 import { style } from "/styles/RecipeEditorPage.style";
 
 // TODO: RENAME TO RecipeEditorPage
@@ -33,23 +33,48 @@ const RecipeEditorPage = () => {
   };
 
   return (
-    <div>
+    <Box
+      sx={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        gap: 2,
+        mt: 3,
+        width: "100%",
+      }}
+    >
       {/* <h2> you are editing {recipe?.name}</h2> */}
-      <Typography variant="h5" sx={{ fontWeight: "bold" }}>
-        you are editing : " {recipe?.name} ""
+      <Typography variant="h6" sx={{ fontWeight: "bold", mb: 2 }}>
+        you are editing : " {recipe?.name} "
       </Typography>
-      <RecipeForm selectedRecipe={recipe} onChange={handleEditRecipe} />
-      <Button
-        color="error"
-        variant="contained"
-        type="button"
-        sx={style.deleteButton}
-        startIcon={<DeleteIcon />}
-        onClick={handleDeleteRecipe}
+      {/* <RecipeForm selectedRecipe={recipe} onChange={handleEditRecipe} /> */}
+      <RecipeForm
+        selectedRecipe={recipe}
+        onChange={handleEditRecipe}
+        onDelete={handleDeleteRecipe}
+        isEdit={true}
+      />
+      {/* <Box
+        sx={{
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "flex-start",
+          width: "7em",
+          mt: 2,
+        }}
       >
-        Delete
-      </Button>
-    </div>
+        <Button
+          color="error"
+          variant="contained"
+          type="button"
+          sx={style.deleteButton}
+          startIcon={<DeleteIcon />}
+          onClick={handleDeleteRecipe}
+        >
+          Delete
+        </Button>
+      </Box> */}
+    </Box>
   );
 };
 

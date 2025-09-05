@@ -1,15 +1,17 @@
 import { useEffect, useState } from "react";
 import { v4 as uuidv4 } from "uuid";
-import Input from "@mui/material/Input";
-import Stack from "@mui/material/Stack";
+// import Input from "@mui/material/Input";
+// import Stack from "@mui/material/Stack";
 import Button from "@mui/material/Button";
-import { Chip, TextareaAutosize, TextField, Box, Grid } from "@mui/material";
+import { Chip, TextField, Box } from "@mui/material";
 import SaveIcon from "@mui/icons-material/Save";
 import RestaurantIcon from "@mui/icons-material/Restaurant";
 import { useNavigate } from "react-router-dom";
 import { style } from "/styles/RecipeForm.style";
+import DeleteIcon from "@mui/icons-material/Delete";
+import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 
-const RecipeForm = ({ selectedRecipe, onChange }) => {
+const RecipeForm = ({ selectedRecipe, onChange, onDelete, isEdit }) => {
   // TODO: Improvement: replace ingredients, setIngredients with updatedRecipe.ingredients
   const [ingredient, setIngredient] = useState("");
   const [updatedRecipe, setUpdatedRecipe] = useState();
@@ -61,9 +63,22 @@ const RecipeForm = ({ selectedRecipe, onChange }) => {
   return (
     <form onSubmit={handleSubmit}>
       <Box sx={style.container}>
-        <Button type="button" onClick={() => navigate("/")}>
-          Back
-        </Button>
+        <Box
+          display="flex"
+          justifyContent="space-between"
+          alignItems="center"
+          sx={{ mb: 2, mt: 2 }}
+        >
+          <Button
+            type="button"
+            color="primary"
+            variant="contained"
+            startIcon={<ArrowBackIcon />}
+            onClick={() => navigate("/")}
+          >
+            Back
+          </Button>
+        </Box>
         <TextField
           label="Name"
           variant="outlined"
@@ -80,6 +95,7 @@ const RecipeForm = ({ selectedRecipe, onChange }) => {
           placeholder="This box is for instruction"
           sx={style.instructionBox}
           // style={{ width: 200 }}
+
           value={updatedRecipe?.instruction}
           onChange={(e) =>
             setUpdatedRecipe({
@@ -94,15 +110,12 @@ const RecipeForm = ({ selectedRecipe, onChange }) => {
               //add avatar
               key={ing}
               label={ing}
-              // sx={{
-              //   bgcolor: "#cbddb7ff",
-              // }}
               color="secondary"
               onClick={() => handleRemoveIngredient(ing)}
             />
           ))}
         </Box>
-        <div>
+        <Box>
           <TextField
             value={ingredient}
             onChange={handleUpdateIngredient}
@@ -110,31 +123,47 @@ const RecipeForm = ({ selectedRecipe, onChange }) => {
             variant="outlined"
             fullWidth
           />
+          <Box
+            display="flex"
+            justifyContent="space-between"
+            alignItems="center"
+          >
+            {isEdit && onDelete && (
+              <Button
+                color="error"
+                variant="contained"
+                type="button"
+                sx={style.deleteButton}
+                startIcon={<DeleteIcon />}
+                onClick={onDelete}
+              >
+                Delete
+              </Button>
+            )}
+            {/* <Input value={ingredient} onChange={handleUpdateIngredient} /> */}
+            <Box display="flex" gap={2} mt={5} justifyContent={"flex-end"}>
+              <Button
+                variant="contained"
+                color="success"
+                type="button"
+                sx={style.addIngredientButton}
+                startIcon={<RestaurantIcon />}
+                onClick={handleAddIngredient}
+              >
+                Add Ingredient
+              </Button>
 
-          {/* <Input value={ingredient} onChange={handleUpdateIngredient} /> */}
-          <Box display="flex" gap={2} mt={5} justifyContent={"flex-end"}>
-            <Button
-              variant="contained"
-              color="success"
-              type="button"
-              sx={style.addIngredientButton}
-              startIcon={<RestaurantIcon />}
-              onClick={handleAddIngredient}
-            >
-              Add Ingredient
-            </Button>
-
-            <Button
-              type="submit"
-              variant="contained"
-              sx={style.saveButton}
-              startIcon={<SaveIcon />}
-            >
-              Save
-            </Button>
-          </Box>
-          {/* moved ingredients list to top of field */}
-          {/* <div>
+              <Button
+                type="submit"
+                variant="contained"
+                sx={style.saveButton}
+                startIcon={<SaveIcon />}
+              >
+                Save
+              </Button>
+            </Box>
+            {/* moved ingredients list to top of field */}
+            {/* <div>
             {updatedRecipe?.ingredients?.map((ing) => (
               <Chip
                 key={ing}
@@ -143,7 +172,8 @@ const RecipeForm = ({ selectedRecipe, onChange }) => {
               />
             ))}
           </div> */}
-        </div>
+          </Box>
+        </Box>
       </Box>
     </form>
   );

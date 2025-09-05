@@ -4,18 +4,14 @@ import RecipeEditorPage from "./components/RecipeEditorPage";
 import RecipeCreatorPage from "./components/RecipeCreatorPage";
 import { APP_TITLE, ROUTES } from "./utilities/constants";
 import { Typography, Box, CssBaseline } from "@mui/material";
-import RamenDiningIcon from "@mui/icons-material/RamenDining";
-import { style } from "./App.style";
+import Header from "./components/Header";
 
 const App = () => {
   return (
     <BrowserRouter>
       {/* material overwrite so we use it */}
       <CssBaseline />
-      <Box sx={style.header}>
-        <RamenDiningIcon />
-        <Typography>Recipes App</Typography>
-      </Box>
+      <Header />
 
       <main>
         <Routes>

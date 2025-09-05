@@ -17,7 +17,7 @@ const RecipeCreatorPage = () => {
     handleGoBack();
   };
 
-  return <RecipeForm onChange={handleAddRecipe} />;
+  return <RecipeForm onChange={handleAddRecipe} isEdit={false} />;
 
   // {/* <Button
   //   color="secondary"
